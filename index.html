@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Sagar Sarkar Portfolio</title>
+<meta name="description" content="Sagar Sarkar, Senior Data Analyst: SQL, BigQuery, Power BI and Looker Studio dashboards, with interactive sample-data demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout concept: an analyst's notebook. Highlighter-marked headline + live query console,
+   a dark metric ticker, career plotted as a chart, then one chapter per project where
+   the story sits above a working dashboard built on sample data. */
+:root{
+  --bg:#f1f2ec; --surface:#ffffff; --surface-2:#eceee6; --ink:#111620; --ink-2:#4b5262; --muted:#7c8392;
+  --line:#dfe2d8; --line-strong:#c6cabd; --hl:#ffd84a; --hl-soft:#fff3c2; --accent:#2a5bd7;
+  --band:#121a2a; --band-2:#1b2639; --band-ink:#e9edf5; --band-muted:#8d98ad;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --ref:#c4c8bd;
+  --good-ink:#006300; --good-bg:#e0f2df; --warn-ink:#865600; --warn-bg:#fdefc9; --bad-ink:#b02a2a; --bad-bg:#fbe3e3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1016; --surface:#141a23; --surface-2:#1a212c; --ink:#eef1f6; --ink-2:#b4bccb; --muted:#8a93a3;
+  --line:#262d39; --line-strong:#374050; --hl:#c9a520; --hl-soft:#3a3214; --accent:#7b9cf0;
+  --band:#06090e; --band-2:#111926; --band-ink:#e9edf5; --band-muted:#8d98ad;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --ref:#465063;
+  --good-ink:#5fd35f; --good-bg:#14301a; --warn-ink:#f2c14e; --warn-bg:#3a2e10; --bad-ink:#f08080; --bad-bg:#3d1a1a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0c1016; --surface:#141a23; --surface-2:#1a212c; --ink:#eef1f6; --ink-2:#b4bccb; --muted:#8a93a3;
+  --line:#262d39; --line-strong:#374050; --hl:#c9a520; --hl-soft:#3a3214; --accent:#7b9cf0;
+  --band:#06090e; --band-2:#111926; --band-ink:#e9edf5; --band-muted:#8d98ad;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --ref:#465063;
+  --good-ink:#5fd35f; --good-bg:#14301a; --warn-ink:#f2c14e; --warn-bg:#3a2e10; --bad-ink:#f08080; --bad-bg:#3d1a1a; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+mark{background:linear-gradient(100deg,transparent 2%,var(--hl) 4%,var(--hl) 96%,transparent 98%) 0 88%/100% 38% no-repeat;color:inherit;padding:0 .08em}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:58px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--ink-2);padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#0ca30c;box-shadow:0 0 0 0 rgba(12,163,12,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(12,163,12,0)}100%{box-shadow:0 0 0 0 rgba(12,163,12,0)}}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav-links a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;padding:6px 10px;border-radius:8px}
+.nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+
+/* hero */
+.hero{padding-block:64px 56px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;line-height:.98;margin-top:14px}
+.hero .lede{font-size:18px;color:var(--ink-2);max-width:54ch;margin:22px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);padding:11px 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn .email{font:500 13px var(--f-mono);user-select:all}
+
+.console{background:var(--band);color:var(--band-ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(10,20,40,.55);transform:rotate(.6deg)}
+.console-top{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--band-2);font:500 12px var(--f-mono);color:var(--band-muted)}
+.console-top .dots{display:flex;gap:6px}.console-top .dots i{width:10px;height:10px;border-radius:50%;background:#3a4559}
+.console-top .file{margin-left:6px}
+.run{margin-left:auto;font:600 12px var(--f-mono);color:var(--band);background:var(--hl);border:0;border-radius:7px;padding:5px 10px;cursor:pointer}
+.run:disabled{opacity:.6;cursor:default}
+.sql{margin:0;padding:16px 18px 6px;font:12.5px/1.65 var(--f-mono);white-space:pre;overflow-x:auto;min-height:190px}
+.sql .kw{color:#8fb4ff}.sql .fn{color:#7fd6b8}.sql .str{color:#f3c27a}.sql .cm{color:#6f7a8f}
+.caret{display:inline-block;width:7px;height:14px;background:var(--hl);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.result{padding:6px 18px 18px;border-top:1px dashed #2c3850;margin-top:6px}
+.result-h{display:flex;justify-content:space-between;font:500 11px var(--f-mono);color:var(--band-muted);padding:10px 0 8px}
+.rbar{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;font:12px var(--f-mono);margin:5px 0}
+.rbar span:first-child{color:var(--band-muted)}
+.rbar b{height:12px;display:block;background:var(--hl);border-radius:0 4px 4px 0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.rbar em{font-style:normal;text-align:right}
+
+/* ticker */
+.ticker{background:var(--band);color:var(--band-ink);overflow:hidden;border-block:1px solid #000}
+.ticker-track{display:flex;gap:48px;width:max-content;padding-block:16px;animation:tick 45s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{font:500 14px var(--f-mono);white-space:nowrap;display:inline-flex;gap:10px;align-items:center}
+.ticker b{font-family:var(--f-display);font-size:22px;color:var(--hl)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk-dup{display:contents}
+
+/* about */
+.about{padding-block:72px 24px}
+.about-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;align-items:start}
+.about h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.05}
+.about p{color:var(--ink-2);max-width:52ch}
+.career-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.stack div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.stack h3{font:700 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.stack p{margin:0;font-weight:600;font-size:14px;color:var(--ink);line-height:1.6}
+.note{font-size:13px;color:var(--muted);margin-top:18px;display:flex;gap:8px;align-items:center}
+.note::before{content:"";width:14px;height:14px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--hl) 0 3px,transparent 3px 6px);border:1px solid var(--line-strong)}
+
+/* chapters */
+.chapter{padding-block:80px 8px;scroll-margin-top:64px}
+.ch-head{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:end;margin-bottom:26px}
+.ch-kicker{display:inline-flex;align-items:center;gap:10px;font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:var(--hl-soft);border:1px solid var(--hl);padding:4px 10px;border-radius:8px}
+.ch-head h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;line-height:1;margin-top:14px}
+.ch-head p{color:var(--ink-2);margin:16px 0 0;max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tool{font:500 12px var(--f-mono);padding:4px 9px;border-radius:7px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2)}
+.impacts{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--surface)}
+.impacts div{padding:16px;min-width:0}
+.impacts div+div{border-left:1.5px solid var(--ink)}
+.impacts b{display:block;font:800 clamp(24px,3vw,34px)/1 var(--f-display);letter-spacing:-.02em}
+.impacts span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+
+/* dashboard shell */
+.dash{background:var(--surface);border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.dash-bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.dash-title{font:700 15px var(--f-display);display:flex;align-items:center;gap:10px}
+.tag{font:600 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:var(--hl);color:#111620}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+select{font:500 13px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:9px;padding:7px 30px 7px 11px;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;padding:3px;background:var(--surface)}
+.seg button{font:600 12.5px var(--f-body);border:0;background:transparent;color:var(--ink-2);padding:6px 12px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.kpi{background:var(--surface);padding:14px 18px;min-width:0}
+.k-l{font-size:12px;font-weight:500;color:var(--muted)}
+.k-v{font:800 26px/1.15 var(--f-display);letter-spacing:-.02em;margin-top:2px}
+.k-s{font-size:12px;color:var(--ink-2);margin-top:2px}
+.up{color:var(--good-ink)}.down{color:var(--bad-ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.g2>*{background:var(--surface)}
+.g2 .full{grid-column:1/-1}
+.panel{padding:18px;min-width:0}
+.panel h3{font:700 14px var(--f-body);letter-spacing:0;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.panel h3 small{font:400 12px var(--f-body);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend i.sq{border-radius:3px}
+.legend i.dash{width:16px;height:0;border-radius:0;border-top:2px dashed var(--s1)}
+
+/* charts */
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .base{stroke:var(--line-strong);stroke-width:1}
+svg .ax{fill:var(--muted);font:11px var(--f-body);font-variant-numeric:tabular-nums}
+svg .lbl{fill:var(--ink-2);font:600 11px var(--f-body)}
+svg .lbl-in{fill:#fff;font:600 12px var(--f-body)}
+svg .big{fill:var(--ink);font:800 20px var(--f-display)}
+svg .xh{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+svg .quad{fill:var(--muted);font:600 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
+.dot{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.dot:hover{transform:scale(1.35)}
+
+.hbars{display:grid;gap:9px}
+.hb{display:grid;grid-template-columns:minmax(90px,130px) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.hb-l{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-t{height:14px;position:relative}
+.hb-f{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;min-width:2px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hb-v{font-variant-numeric:tabular-nums;font-weight:600;min-width:52px;text-align:right}
+
+/* tables */
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;font-size:12px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:var(--surface-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 8px 2px 6px;border-radius:999px}
+.pill::before{content:attr(data-i);display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;font-size:9.5px;font-weight:800;background:currentColor;color:var(--surface)}
+.pill.good{background:var(--good-bg);color:var(--good-ink)}.pill.warn{background:var(--warn-bg);color:var(--warn-ink)}.pill.bad{background:var(--bad-bg);color:var(--bad-ink)}.pill.neutral{background:var(--surface-2);color:var(--ink-2)}
+.chip-s{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;background:var(--hl-soft);color:var(--ink);border:1px solid var(--hl)}
+.chip-s.none{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+details.more{border-top:1px solid var(--line)}
+details.more summary{cursor:pointer;padding:12px 18px;font-size:13px;font-weight:600;color:var(--ink-2);list-style:none;display:flex;gap:8px;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";font:700 15px var(--f-mono);width:18px;height:18px;display:inline-grid;place-items:center;border:1px solid var(--line-strong);border-radius:5px}
+details.more[open] summary::before{content:"–"}
+details.more pre{margin:0;padding:16px 18px;background:var(--band);color:var(--band-ink);font:12.5px/1.65 var(--f-mono);overflow-x:auto}
+details.more pre .kw{color:#8fb4ff}details.more pre .fn{color:#7fd6b8}details.more pre .str{color:#f3c27a}details.more pre .cm{color:#6f7a8f}
+details.more .tbl{padding:0 18px 18px}
+
+/* RLS viewer cards + tiles */
+.viewers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.viewer{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .15s;min-width:0}
+.viewer:hover{transform:translateY(-2px)}
+.viewer[aria-pressed="true"]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.avatar{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--f-display);color:#fff}
+.viewer b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rule{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.rule code{font:500 12px var(--f-mono);background:var(--band);color:var(--hl);padding:3px 9px;border-radius:7px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tile{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);transition:opacity .35s,filter .35s,transform .35s;min-width:0}
+.tile .tn{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tt{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tile .tt i{width:8px;height:8px;border-radius:50%}
+.tile .tv{font:700 18px var(--f-display);margin-top:4px}
+.tile svg{display:block;width:100%;height:26px;margin-top:2px}
+.tile.locked{background:repeating-linear-gradient(45deg,var(--surface-2) 0 8px,var(--surface) 8px 16px)}
+.tile.locked > *:not(.lock){filter:blur(5px);opacity:.45}
+.tile .lock{display:none;position:absolute;inset:0;place-items:center;font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.tile.locked .lock{display:grid}
+
+/* AOP rings */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ring{text-align:center;padding:8px 4px;border-radius:12px;cursor:pointer;border:1.5px solid transparent;background:none;font:inherit;color:inherit}
+.ring[aria-pressed="true"]{border-color:var(--ink);background:var(--surface-2)}
+.ring svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
+.ring .rn{font-size:12.5px;font-weight:600;margin-top:4px;line-height:1.3}
+.ring .rs{margin-top:6px}
+
+/* footer CTA */
+.outro{padding-block:96px 40px}
+.outro-card{background:var(--band);color:var(--band-ink);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end}
+.outro h2{font-size:clamp(34px,5.4vw,64px);font-weight:800;line-height:1}
+.outro h2 mark{color:var(--band)}
+.outro p{color:var(--band-muted);margin:16px 0 0;max-width:46ch}
+.outro .cta{justify-content:flex-end}
+.outro .btn{border-color:var(--band-ink);background:transparent;color:var(--band-ink)}
+.outro .btn:hover{box-shadow:3px 3px 0 var(--hl)}
+.outro .btn.primary{background:var(--hl);border-color:var(--hl);color:#111620}
+footer{padding-block:12px 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* insights + table bars */
+.insight{margin:14px 0 0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.insight span{display:inline-block;font:700 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;background:var(--hl);color:#111620;padding:2px 6px;border-radius:5px;margin-right:8px;vertical-align:1px}
+.tbar{display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--surface-2);vertical-align:middle;margin-right:8px;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:0 4px 4px 0;transform-origin:left}
+.tdot{display:inline-flex;align-items:center;gap:6px}.tdot i{width:8px;height:8px;border-radius:50%}
+
+/* time saved */
+.saved{padding-block:80px 8px;scroll-margin-top:64px}
+.saved-head{max-width:760px}
+.saved-head h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;line-height:1;margin-top:14px}
+.saved-head p{color:var(--ink-2);margin:16px 0 0;max-width:62ch}
+.saved-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:28px}
+.saved-total{background:var(--band);color:var(--band-ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.saved-total .eyebrow{color:var(--band-muted)}
+.saved-num{font:800 clamp(60px,8vw,104px)/1 var(--f-display);color:var(--hl);letter-spacing:-.03em;margin-top:6px}
+.saved-total > span{color:var(--band-ink);font-size:15px}
+.hrs{display:grid;gap:14px;margin-top:22px}
+.hrs-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px}
+.hrs-row b{font-family:var(--f-mono);color:var(--hl)}
+.hrs-track{grid-column:1/-1;height:12px;background:var(--band-2);border-radius:0 6px 6px 0}
+.hrs-track i{display:block;height:100%;background:var(--hl);border-radius:0 6px 6px 0;transform-origin:left}
+.saved-total small{color:var(--band-muted);font-size:12px;margin-top:16px;line-height:1.5}
+.ba-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba{background:var(--surface);border:1.5px solid var(--ink);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s;min-width:0}
+.ba:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink)}
+.ba-what{font:700 17px var(--f-display)}
+.ba-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start;font-size:13.5px}
+.ba-row i{display:block;font:600 10.5px var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
+.ba-before{color:var(--muted)}
+.ba-before span{text-decoration:line-through;text-decoration-color:var(--bad-ink)}
+.ba-after{font-weight:600}
+.ba-arrow{font:700 18px var(--f-mono);color:var(--ink);padding-top:12px}
+.ba-save{margin-top:auto;font-size:13px;font-weight:600;background:var(--hl-soft);border:1px solid var(--hl);padding:7px 10px;border-radius:9px}
+
+/* motion: everything is visible at rest; these play once when a block scrolls into view */
+.reveal.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.ba-list .ba.in:nth-child(2),.stack>div.in:nth-child(2){animation-delay:.1s}
+.ba-list .ba.in:nth-child(3),.stack>div.in:nth-child(3){animation-delay:.2s}
+.ba-list .ba.in:nth-child(4),.stack>div.in:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+.in .hb-f,.in .tbar i,.in .hrs-track i{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.in path.draw{stroke-dasharray:1;animation:draw 1.8s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.in .fn{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;transform-box:fill-box}
+.in .ring-arc{animation:ringIn 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringIn{from{stroke-dashoffset:var(--c)}}
+.hero h1 mark{background-size:0% 38%;animation:mark 1.1s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes mark{to{background-size:100% 38%}}
+.console{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:rotate(.6deg) translateY(0)}50%{transform:rotate(.2deg) translateY(-8px)}}
+.tag{position:relative}
+.dash-title .tag::after{content:"";position:absolute;inset:-3px;border-radius:8px;border:1.5px solid var(--hl);opacity:0;animation:ping 2.8s ease-out infinite}
+@keyframes ping{0%{opacity:.9;transform:scale(.9)}80%,100%{opacity:0;transform:scale(1.25)}}
+
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:9px;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#tip b{font-weight:700}
+#tip .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+
+@media (max-width:900px){
+  .hero-grid,.about-grid,.ch-head,.outro-card{grid-template-columns:1fr;gap:28px}
+  .console{transform:none}
+  .stack{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+  .viewers{grid-template-columns:1fr 1fr}
+  .rings{grid-template-columns:1fr 1fr}
+  .saved-grid{grid-template-columns:1fr}
+  .outro .cta{justify-content:flex-start}
+  .hero{padding-block:40px 40px}
+}
+@media (max-width:520px){
+  .status{display:none}
+  .impacts{grid-template-columns:1fr}
+  .impacts div+div{border-left:0;border-top:1.5px solid var(--ink)}
+  .rbar{grid-template-columns:86px 1fr 46px}
+  .hb{grid-template-columns:86px 1fr auto}
+  .viewers{grid-template-columns:1fr}
+  .ba-list{grid-template-columns:1fr}
+  .ba-row{grid-template-columns:1fr}
+  .ba-arrow{display:none}
+  .nav-links a{padding:6px 7px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero h1 mark{background-size:100% 38%}
+  html{scroll-behavior:auto}
+  .ticker-track{flex-wrap:wrap;width:auto;gap:12px 32px;padding-inline:16px}
+  .ticker-track .tk-dup{display:none}
+}
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Sagar Sarkar</a>
+    <span class="status"><i></i>Open to Data Analyst roles</span>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#time">Time saved</a>
+      <a href="#conversion">Conversion</a>
+      <a href="#monitoring">Monitoring</a>
+      <a href="#incentive">Incentives</a>
+      <a href="#aop">AOP</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Senior Data Analyst · Chandigarh, India</div>
+      <h1>Raw sales data in. <mark>Decisions</mark> out.</h1>
+      <p class="lede">I'm Sagar. For three years at Fitelo, a health-tech company, I've built the SQL, dashboards and incentive systems that sales, ops and finance teams check every morning. This page has four of those projects rebuilt on sample data, so you can use them yourself.</p>
+      <div class="cta">
+        <a class="btn primary" href="#conversion">See the dashboards</a>
+        <a class="btn" href="https://www.linkedin.com/in/sagar-sarkar-5a063b207" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="console" aria-label="Example BigQuery query and its result">
+      <div class="console-top"><span class="dots"><i></i><i></i><i></i></span><span class="file">conversion_by_source.sql · BigQuery</span><button class="run" id="run" type="button">▶ Run query</button></div>
+      <pre class="sql" id="sql"></pre>
+      <div class="result">
+        <div class="result-h"><span id="res-status">5 rows · 1.2 s · 38 MB processed</span><span>conversion_pct</span></div>
+        <div id="res"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Key numbers">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<section class="about wrap">
+  <div class="about-grid">
+    <div>
+      <div class="eyebrow">Career, plotted</div>
+      <h2>Intern to Senior Data Analyst in under three years.</h2>
+      <p>I joined Fitelo as a data intern in December 2023, became a full-time Data Analyst in July 2024, and was promoted to Senior Data Analyst in July 2026. Today I own target, incentive and conversion reporting for more than 300 dietitians and sales staff.</p>
+    </div>
+    <div class="career-card"><div id="career"></div></div>
+  </div>
+  <div class="stack">
+    <div><h3>Query</h3><p>SQL · Google BigQuery · CTEs · window functions</p></div>
+    <div><h3>Visualise</h3><p>Power BI · DAX · Power Query · Looker Studio</p></div>
+    <div><h3>Automate</h3><p>Google Apps Script · Google Sheets · Excel</p></div>
+    <div><h3>Build</h3><p>Python · R · Claude Code · Vercel</p></div>
+  </div>
+  <p class="note">Every dashboard below runs on generated sample data with made-up names. No company or customer data is shown.</p>
+</section>
+
+<!-- TIME SAVED -->
+<section class="saved wrap" id="time">
+  <div class="saved-head">
+    <span class="ch-kicker">Impact on other people's time</span>
+    <h2>My dashboards give people their hours back.</h2>
+    <p>Most of my work replaces something a person used to do by hand: copying numbers between sheets, calculating payouts, or building the same report again every week. Here's what changed for the teams I work with. All figures are the minimums from my resume.</p>
+  </div>
+  <div class="saved-grid">
+    <div class="saved-total">
+      <span class="eyebrow">Hours given back</span>
+      <b class="saved-num">720+</b>
+      <span>hours a year, at minimum</span>
+      <div class="hrs">
+        <div class="hrs-row"><span>Sales leadership reporting</span><b>40+ hrs / month</b><span class="hrs-track"><i style="width:100%"></i></span></div>
+        <div class="hrs-row"><span>Incentive and payout calculation</span><b>20+ hrs / month</b><span class="hrs-track"><i style="width:50%"></i></span></div>
+      </div>
+      <small>10+ hours a week × 4 weeks, plus 20+ hours a month, comes to 60+ hours a month, or 720+ hours a year.</small>
+    </div>
+    <div class="ba-list">
+      <div class="ba"><div class="ba-what">Sales team reporting</div>
+        <div class="ba-row"><div class="ba-before"><i>Before</i><span>20+ separate reports, stitched together by hand</span></div><div class="ba-arrow">→</div><div class="ba-after"><i>After</i>One self-serve Looker report; each team sees only its data</div></div>
+        <div class="ba-save">10+ hours saved every week for sales leadership</div></div>
+      <div class="ba"><div class="ba-what">Incentive payouts</div>
+        <div class="ba-row"><div class="ba-before"><i>Before</i><span>Manual payout calculation for 300+ people</span></div><div class="ba-arrow">→</div><div class="ba-after"><i>After</i>Automated Sheets + Apps Script tracker</div></div>
+        <div class="ba-save">20+ hours saved a month · 99% payout accuracy</div></div>
+      <div class="ba"><div class="ba-what">Daily KPIs</div>
+        <div class="ba-row"><div class="ba-before"><i>Before</i><span>Slow, manual report refreshes</span></div><div class="ba-arrow">→</div><div class="ba-after"><i>After</i>Optimised BigQuery tables feeding 15+ dashboards</div></div>
+        <div class="ba-save">200+ people check 25+ KPIs every day without asking anyone</div></div>
+      <div class="ba"><div class="ba-what">Medical reconciliation</div>
+        <div class="ba-row"><div class="ba-before"><i>Before</i><span>Matching records line by line</span></div><div class="ba-arrow">→</div><div class="ba-after"><i>After</i>Formula checks that flag mismatches automatically</div></div>
+        <div class="ba-save">Mismatches surface on their own, no manual matching</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERSION -->
+<section class="chapter wrap" id="conversion">
+  <div class="ch-head">
+    <div>
+      <span class="ch-kicker">Funnel analysis · 2026</span>
+      <h2>Where do the leads leak?</h2>
+      <p>Sales leadership needed one place to see where leads drop between assignment and sale, which sources convert, and whether agents' hours go into calls. I built the BigQuery model and shipped it as a live web dashboard on Vercel, replacing a paid BI tool for this report.</p>
+      <div class="tools"><span class="tool">BigQuery SQL</span><span class="tool">Claude Code</span><span class="tool">Vercel</span></div>
+    </div>
+    <div class="impacts">
+      <div><b>Live</b><span>web dashboard the sales team uses daily</span></div>
+      <div><b>₹0</b><span>licence cost after moving off paid BI</span></div>
+      <div><b>4</b><span>funnel stages by source, team, agent</span></div>
+    </div>
+  </div>
+  <div class="dash">
+    <div class="dash-bar">
+      <div class="dash-title">Utilisation &amp; conversion <span class="tag">Sample data</span></div>
+      <div class="filters">
+        <label for="c-month">Month <select id="c-month"></select></label>
+        <label for="c-team">Team <select id="c-team"></select></label>
+      </div>
+    </div>
+    <div class="kpis" id="c-kpis"></div>
+    <div class="g2">
+      <div class="panel"><h3>Lead funnel <small>how many leads survive each stage</small></h3><div id="c-funnel"></div><p class="insight" id="c-ins1"></p></div>
+      <div class="panel"><h3>Conversion by lead source <small>% of leads that became a sale</small></h3><div class="hbars" id="c-source"></div><p class="insight" id="c-ins2"></p></div>
+      <div class="panel full"><h3>Agent performance <small>sorted by conversion · utilisation = talk time ÷ available hours</small></h3><div class="tbl"><table id="c-table"></table></div><p class="insight" id="c-ins3"></p></div>
+    </div>
+    <details class="more"><summary>The SQL behind the source chart</summary>
+<pre><span class="kw">WITH</span> lead_stage <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> lead_id, lead_source, agent_id,
+         <span class="fn">LOGICAL_OR</span>(stage = <span class="str">'connected'</span>)    <span class="kw">AS</span> connected,
+         <span class="fn">LOGICAL_OR</span>(stage = <span class="str">'consultation'</span>) <span class="kw">AS</span> consulted,
+         <span class="fn">LOGICAL_OR</span>(stage = <span class="str">'sale'</span>)         <span class="kw">AS</span> sold
+  <span class="kw">FROM</span> `crm.lead_events`
+  <span class="kw">WHERE</span> <span class="fn">DATE</span>(event_ts) <span class="kw">BETWEEN</span> @start_date <span class="kw">AND</span> @end_date
+  <span class="kw">GROUP BY</span> lead_id, lead_source, agent_id
+)
+<span class="kw">SELECT</span> lead_source,
+       <span class="fn">COUNT</span>(*)                                              <span class="kw">AS</span> leads,
+       <span class="fn">COUNTIF</span>(sold)                                         <span class="kw">AS</span> sales,
+       <span class="fn">ROUND</span>(100 * <span class="fn">SAFE_DIVIDE</span>(<span class="fn">COUNTIF</span>(sold), <span class="fn">COUNT</span>(*)), 1) <span class="kw">AS</span> conversion_pct
+<span class="kw">FROM</span> lead_stage
+<span class="kw">GROUP BY</span> lead_source
+<span class="kw">ORDER BY</span> conversion_pct <span class="kw">DESC</span>;</pre>
+    </details>
+  </div>
+</section>
+
+<!-- MONITORING -->
+<section class="chapter wrap" id="monitoring">
+  <div class="ch-head">
+    <div>
+      <span class="ch-kicker">Row-level security · 2025</span>
+      <h2>One report. Everyone sees only their team.</h2>
+      <p>Managers were stitching together 20+ reports to track calls, lead assignment and follow-ups. I replaced them with one Looker Studio report on BigQuery where each viewer's email maps to a team. Pick a viewer below and watch the report lock everything outside their team.</p>
+      <div class="tools"><span class="tool">Looker Studio</span><span class="tool">BigQuery</span><span class="tool">Row-level security</span></div>
+    </div>
+    <div class="impacts">
+      <div><b>20+</b><span>manual reports replaced by one</span></div>
+      <div><b>10+ hrs</b><span>saved for leadership every week</span></div>
+      <div><b>15+</b><span>teams, each seeing only its data</span></div>
+    </div>
+  </div>
+  <div class="dash">
+    <div class="dash-bar"><div class="dash-title">Team monitoring <span class="tag">Sample data</span></div><div class="filters"><span class="k-s">Choose who is viewing the report</span></div></div>
+    <div class="viewers" id="m-viewers" role="group" aria-label="Viewing as"></div>
+    <div class="rule" id="m-rule"></div>
+    <div class="kpis" id="m-kpis"></div>
+    <div class="g2">
+      <div class="panel full"><h3>Calls per day <small>last 14 days · hover for values</small></h3><div id="m-leg"></div><div id="m-line"></div><p class="insight" id="m-ins"></p></div>
+      <div class="panel full"><h3>Agents <small>14-day calls · locked tiles are filtered out for this viewer</small></h3><div class="tiles" id="m-tiles"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCENTIVE -->
+<section class="chapter wrap" id="incentive">
+  <div class="ch-head">
+    <div>
+      <span class="ch-kicker">Incentive design · 2026</span>
+      <h2>Who's one push away from the next reward?</h2>
+      <p>In short sales drives, agents earn rewards by slab: cash, a gym kit, a smartwatch or a mix. My Google Sheets + Apps Script tracker credits every sale to the right employee code, awards only the highest slab reached, and flags anyone within ₹10,000 of the next slab so managers know who to push.</p>
+      <div class="tools"><span class="tool">Google Sheets</span><span class="tool">Apps Script</span><span class="tool">Incentive design</span></div>
+    </div>
+    <div class="impacts">
+      <div><b>300+</b><span>people on target and incentive tracking</span></div>
+      <div><b>99%</b><span>payout accuracy</span></div>
+      <div><b>20+ hrs</b><span>of manual calculation saved monthly</span></div>
+    </div>
+  </div>
+  <div class="dash">
+    <div class="dash-bar"><div class="dash-title">Drive tracker <span class="tag">Sample data</span></div><div class="filters"><label for="i-team">Team <select id="i-team"></select></label></div></div>
+    <div class="kpis" id="i-kpis"></div>
+    <div class="g2">
+      <div class="panel"><h3>Agents at each slab <small>hover for the reward</small></h3><div class="hbars" id="i-dist"></div><p class="insight" id="i-ins"></p></div>
+      <div class="panel"><h3>Slab rules <small>rewards do not stack</small></h3><div class="tbl"><table id="i-slabs"></table></div></div>
+      <div class="panel full"><h3>Leaderboard <small>“Close” = within ₹10,000 of the next slab</small></h3><div class="tbl"><table id="i-top"></table></div></div>
+    </div>
+    <details class="more"><summary>The Apps Script slab logic</summary>
+<pre><span class="cm">// Slabs are sorted by target, lowest first.</span>
+<span class="cm">// Rewards do not stack: an agent gets only the highest slab reached.</span>
+<span class="kw">function</span> <span class="fn">slabFor</span>(sales, slabs) {
+  <span class="kw">let</span> hit = <span class="kw">null</span>;
+  <span class="kw">for</span> (<span class="kw">const</span> s <span class="kw">of</span> slabs) <span class="kw">if</span> (sales &gt;= s.target) hit = s;
+  <span class="kw">return</span> hit;
+}
+
+<span class="kw">function</span> <span class="fn">isNearMiss</span>(sales, slabs, band = 10000) {
+  <span class="kw">const</span> next = slabs.<span class="fn">find</span>(s =&gt; sales &lt; s.target);
+  <span class="kw">return</span> !!next &amp;&amp; next.target - sales &lt;= band;
+}</pre>
+    </details>
+  </div>
+</section>
+
+<!-- AOP -->
+<section class="chapter wrap" id="aop">
+  <div class="ch-head">
+    <div>
+      <span class="ch-kicker">Financial planning · 2025</span>
+      <h2>Are we on plan for the year?</h2>
+      <p>Finance needed the yearly revenue plan split by team and product category, with actuals tracked against it every month. I built the AOP tracker and 10+ team dashboards on top of it. Click a category ring to filter, and switch between monthly and cumulative views.</p>
+      <div class="tools"><span class="tool">Google Sheets</span><span class="tool">Power BI</span><span class="tool">Financial planning</span></div>
+    </div>
+    <div class="impacts">
+      <div><b>₹100 Cr+</b><span>yearly revenue planned and tracked</span></div>
+      <div><b>10+</b><span>team dashboards on the same plan</span></div>
+      <div><b>Monthly</b><span>target vs actual reviews</span></div>
+    </div>
+  </div>
+  <div class="dash">
+    <div class="dash-bar"><div class="dash-title">AOP · FY 2026–27 <span class="tag">Sample data</span></div>
+      <div class="filters"><div class="seg" role="group" aria-label="Chart view"><button type="button" id="a-monthly" aria-pressed="true">Monthly</button><button type="button" id="a-cumul" aria-pressed="false">Cumulative</button></div></div></div>
+    <div class="kpis" id="a-kpis"></div>
+    <div class="g2">
+      <div class="panel full"><h3>Year-to-date achievement by category <small>Apr–Oct · click a ring to filter</small></h3><div class="rings" id="a-rings"></div></div>
+      <div class="panel full"><h3 id="a-h">Monthly target vs actual <small>₹ Cr · actuals through Oct 2026</small></h3><div id="a-leg"></div><div id="a-chart"></div><p class="insight" id="a-ins"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="outro wrap" id="contact">
+  <div class="outro-card">
+    <div>
+      <div class="eyebrow" style="color:var(--band-muted)">Contact</div>
+      <h2>Got messy data? <mark>Let's talk.</mark></h2>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/sagar-sarkar-5a063b207" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <button class="btn" id="copy-email" type="button"><span class="email">sagarsarkar679@gmail.com</span><span id="copy-label">Copy</span></button>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Sagar Sarkar · Senior Data Analyst</span><span>All dashboard figures are generated sample data.</span></div></footer>
+<div id="tip" hidden></div>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const R = rng(20261119), rand=(a,b)=>a+R()*(b-a), ri=(a,b)=>Math.round(rand(a,b));
+const fmt = n => Math.round(n).toLocaleString('en-IN'), inr = n => '₹'+fmt(n), cr = n => '₹'+n.toFixed(2)+' Cr';
+const pc = (a,b) => b ? a/b*100 : 0, p1 = x => x.toFixed(1)+'%';
+const sum = (a,f) => a.reduce((t,x)=>t+f(x),0);
+const attr = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const pill = (k,l) => `<span class="pill ${k}" data-i="${k==='good'?'✓':k==='bad'?'↓':k==='warn'?'!':'·'}">${l}</span>`;
+function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+const options = (sel,list) => $(sel).innerHTML = list.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+const kpis = (sel,list) => $(sel).innerHTML = list.map(k=>`<div class="kpi"><div class="k-l">${k[0]}</div><div class="k-v">${k[1]}</div><div class="k-s">${k[2]||'&nbsp;'}</div></div>`).join('');
+const table = (sel,head,rows) => $(sel).innerHTML = `<thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${head[i][1]||''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+function hbars(items,max){max=max||Math.max(1,...items.map(i=>i.value));return items.map(i=>`<div class="hb" data-tip="${attr(i.tip)}"><span class="hb-l">${i.label}</span><span class="hb-t"><span class="hb-f" style="width:${(i.value/max*100).toFixed(1)}%;background:${i.color||'var(--s1)'}"></span></span><span class="hb-v">${i.display}</span></div>`).join('');}
+const bar = (w,l,c) => `<span class="tbar"><i style="width:${Math.max(2,Math.min(100,w)).toFixed(0)}%;background:${c||'var(--s1)'}"></i></span>${l}`;
+const teamDot = id => `<span class="tdot"><i style="background:${TEAM[id].c}"></i>${TEAM[id].name}</span>`;
+const legend = items => `<div class="legend">${items.map(i=>`<span><i class="${i.cls||''}" style="${i.cls==='dash'?'':'background:'+i.c}"></i>${i.n}</span>`).join('')}</div>`;
+
+/* tooltip */
+const tip = $('#tip');
+function showTip(h,x,y){tip.innerHTML=h;tip.hidden=false;const r=tip.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px';}
+function hideTip(){tip.hidden=true;}
+document.addEventListener('pointermove',e=>{if(!e.target.closest)return;if(e.target.closest('.lc-overlay'))return;const t=e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e.clientX,e.clientY);else hideTip();});
+document.addEventListener('scroll',hideTip,{passive:true});
+
+/* copy email */
+$('#copy-email').addEventListener('click',()=>{const l=$('#copy-label');const done=ok=>{l.textContent=ok?'Copied':'Select & copy';setTimeout(()=>l.textContent='Copy',1800);};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents($('#copy-email .email'));const s=getSelection();s.removeAllRanges();s.addRange(r);};
+  try{navigator.clipboard.writeText('sagarsarkar679@gmail.com').then(()=>done(true),()=>{sel();done(false);});}catch(_){sel();done(false);}});
+
+/* ---------- hero console ---------- */
+const SQL_SRC = [
+  ['cm','-- Which lead sources actually close?'],
+  ['kw','SELECT'],['','  lead_source,\n  '],['fn','ROUND'],['','(100 * '],['fn','SAFE_DIVIDE'],['','(\n    '],['fn','COUNTIF'],['','(sold), '],['fn','COUNT'],['','(*)), 1) '],['kw','AS'],['',' conversion_pct\n'],
+  ['kw','FROM'],['',' `crm.lead_stage`\n'],
+  ['kw','WHERE'],['',' month = '],['str',"'2026-10'"],['','\n'],
+  ['kw','GROUP BY'],['',' lead_source\n'],
+  ['kw','ORDER BY'],['',' conversion_pct '],['kw','DESC'],['',';']
+];
+SQL_SRC[0][1] += '\n';
+const RES = [['Referral',11.8],['Website',7.6],['Google Ads',6.8],['Organic social',6.4],['Meta Ads',5.6]];
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function sqlHTML(limit){let out='',used=0;for(const [c,t] of SQL_SRC){if(used>=limit)break;const part=t.slice(0,limit-used);used+=part.length;out+=c?`<span class="${c}">${esc(part)}</span>`:esc(part);}return out;}
+const SQL_LEN = SQL_SRC.reduce((n,x)=>n+x[1].length,0);
+function drawRes(on){$('#res').innerHTML=RES.map(r=>`<div class="rbar"><span>${r[0]}</span><b style="width:${on?(r[1]/12*100).toFixed(1):0}%"></b><em>${r[1].toFixed(1)}</em></div>`).join('');}
+$('#sql').innerHTML = sqlHTML(SQL_LEN); drawRes(true);
+$('#run').addEventListener('click',()=>{
+  const btn=$('#run'); btn.disabled=true;
+  if(reduce){$('#sql').innerHTML=sqlHTML(SQL_LEN);drawRes(true);btn.disabled=false;return;}
+  drawRes(false); $('#res-status').textContent='Running…';
+  let i=0; const step=()=>{i=Math.min(SQL_LEN,i+4);$('#sql').innerHTML=sqlHTML(i)+'<span class="caret"></span>';
+    if(i<SQL_LEN)setTimeout(step,16);else setTimeout(()=>{$('#sql').innerHTML=sqlHTML(SQL_LEN);$('#res-status').textContent='5 rows · 1.2 s · 38 MB processed';
+      const bars=document.querySelectorAll('#res b');bars.forEach((b,k)=>setTimeout(()=>b.style.width=(RES[k][1]/12*100).toFixed(1)+'%',80*k));btn.disabled=false;},250);};
+  step();
+});
+if(!reduce)setTimeout(()=>$('#run').click(),1200);
+
+/* ---------- ticker ---------- */
+const TICK = [['15+','dashboards in daily use'],['200+','daily users'],['₹100 Cr+','annual revenue tracked'],['99%','payout accuracy'],['20+ hrs','saved every month'],['20+','reports replaced by one'],['15+','teams on row-level security'],['30+','BigQuery source tables']];
+const tickHTML = TICK.map(t=>`<span><b>${t[0]}</b>${t[1]}</span>`).join('');
+$('#ticker').innerHTML = tickHTML + `<span aria-hidden="true" class="tk-dup">${tickHTML}</span>`;
+
+/* ---------- career chart ---------- */
+(function(){
+  const W=640,H=230,pl=10,pr=14,pt=34,pb=30;
+  const start=new Date(2023,11,1), end=new Date(2026,10,19), span=end-start;
+  const x=d=>pl+(d-start)/span*(W-pl-pr);
+  const lv=[0,1,2,3], y=l=>H-pb-(l/3.3)*(H-pt-pb);
+  const pts=[[new Date(2023,11,1),1],[new Date(2024,6,1),2],[new Date(2026,6,1),3],[end,3]];
+  let d=`M${x(pts[0][0])} ${y(0)}V${y(1)}`;
+  for(let i=1;i<pts.length;i++){d+=`H${x(pts[i][0])}`;if(pts[i][1]!==pts[i-1][1])d+=`V${y(pts[i][1])}`;}
+  const area=d+`V${y(0)}Z`;
+  let g=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hl)" stop-opacity=".55"/><stop offset="1" stop-color="var(--hl)" stop-opacity="0"/></linearGradient></defs>`;
+  [2024,2025,2026].forEach(yr=>{const xx=x(new Date(yr,0,1));g+=`<line class="grid" x1="${xx}" x2="${xx}" y1="${pt-10}" y2="${H-pb}"/><text class="ax" x="${xx}" y="${H-10}" text-anchor="middle">${yr}</text>`;});
+  g+=`<line class="base" x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}"/>`;
+  g+=`<path d="${area}" style="fill:url(#cg)"/><path class="draw" pathLength="1" d="${d}" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round"/>`;
+  const marks=[[pts[0][0],1,'Data Analyst Intern','Dec 2023'],[pts[1][0],2,'Data Analyst','Jul 2024'],[pts[2][0],3,'Senior Data Analyst','Jul 2026']];
+  marks.forEach(m=>{const cx=x(m[0]),cy=y(m[1]);const anchor=cx>W*.7?'end':'start';const tx=anchor==='end'?cx-8:cx+8;
+    g+=`<g data-tip="${attr('<b>'+m[2]+'</b><br>From '+m[3])}"><circle cx="${cx}" cy="${cy}" r="12" style="fill:transparent"/><circle cx="${cx}" cy="${cy}" r="6" style="fill:var(--hl);stroke:var(--ink);stroke-width:2"/></g>`;
+    g+=`<text class="lbl" x="${tx}" y="${cy-14}" text-anchor="${anchor}" style="fill:var(--ink);font-size:12.5px">${m[2]}</text><text class="ax" x="${tx}" y="${cy-28}" text-anchor="${anchor}">${m[3]}</text>`;});
+  g+=`<circle cx="${x(end)}" cy="${y(3)}" r="4" style="fill:var(--ink)"/><text class="ax" x="${x(end)}" y="${y(3)+18}" text-anchor="end">Today</text>`;
+  $('#career').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Career progression: intern Dec 2023, Data Analyst Jul 2024, Senior Data Analyst Jul 2026">${g}</svg>`;
+})();
+
+/* ---------- sample people ---------- */
+const TEAMS=[{id:'orion',name:'Team Orion',mgr:'Kavya Menon',c:'var(--s1)'},{id:'vega',name:'Team Vega',mgr:'Arjun Bhatia',c:'var(--s2)'},{id:'atlas',name:'Team Atlas',mgr:'Simran Gill',c:'var(--s3)'}];
+const TEAM=Object.fromEntries(TEAMS.map(t=>[t.id,t]));
+const NAMES={orion:['Aarti Verma','Rohan Kapoor','Ishita Rao','Manav Sethi','Pooja Nair','Karan Malhotra'],vega:['Divya Iyer','Harsh Vardhan','Tanvi Joshi','Aditya Rana','Mehak Arora','Siddharth Jain'],atlas:['Nisha Thakur','Varun Chawla','Ananya Das','Rahul Bedi','Sneha Kulkarni','Yash Grover']};
+const AGENTS=[];TEAMS.forEach(t=>NAMES[t.id].forEach(n=>AGENTS.push({name:n,team:t.id,skill:rand(.75,1.3)})));
+const teamOpts=[['all','All teams'],...TEAMS.map(t=>[t.id,t.name])];
+
+/* ---------- conversion ---------- */
+const MONTHS=['Sep 2026','Oct 2026','Nov 2026 (to date)'];
+const SOURCES=[{n:'Meta Ads',w:.38,m:.82},{n:'Google Ads',w:.22,m:1},{n:'Website',w:.16,m:1.12},{n:'Referral',w:.12,m:1.75},{n:'Organic social',w:.12,m:.9}];
+const CR=[],CA=[];
+MONTHS.forEach((_,m)=>AGENTS.forEach(a=>{
+  const leads=ri(170,300)*(m===2?.6:1),conn=rand(.62,.8),cons=rand(.38,.52),sale=rand(.17,.26)*a.skill;
+  SOURCES.forEach(s=>{const L=Math.round(leads*s.w),C=Math.round(L*conn),Co=Math.round(C*cons),S=Math.round(Co*Math.min(.62,sale*s.m));CR.push({m,team:a.team,agent:a.name,src:s.n,leads:L,conn:C,cons:Co,sales:S});});
+  const avail=m===2?120:200;CA.push({m,team:a.team,agent:a.name,avail,talk:avail*Math.min(.95,rand(.48,.9)*(.92+.08*a.skill))});
+}));
+options('#c-month',MONTHS.map((x,i)=>[i,x]));$('#c-month').value='1';options('#c-team',teamOpts);
+function cstats(m,t){const rows=CR.filter(r=>r.m===m&&(t==='all'||r.team===t)),am=CA.filter(r=>r.m===m&&(t==='all'||r.team===t));
+  return {rows,am,leads:sum(rows,r=>r.leads),conn:sum(rows,r=>r.conn),cons:sum(rows,r=>r.cons),sales:sum(rows,r=>r.sales),util:pc(sum(am,r=>r.talk),sum(am,r=>r.avail))};}
+function renderConv(){
+  const m=+$('#c-month').value,t=$('#c-team').value,s=cstats(m,t),conv=pc(s.sales,s.leads);
+  let delta='';if(m>0){const p=cstats(m-1,t),dd=conv-pc(p.sales,p.leads);delta=`<span class="${dd>=0?'up':'down'}">${dd>=0?'▲':'▼'} ${Math.abs(dd).toFixed(1)} pp</span> vs ${MONTHS[m-1].slice(0,3)}`;}
+  kpis('#c-kpis',[['Leads assigned',fmt(s.leads),MONTHS[m]],['Sales closed',fmt(s.sales),'from those leads'],['Lead-to-sale conversion',p1(conv),delta],['Avg utilisation',p1(s.util),'talk time ÷ available hours']]);
+  // funnel
+  const st=[['Leads assigned',s.leads],['Connected',s.conn],['Consultation',s.cons],['Sale',s.sales]];
+  const W=520,bh=50,gap=26,cx=170,maxW=320,minW=70,H=st.length*bh+(st.length-1)*gap+4;
+  const wOf=v=>minW+(maxW-minW)*Math.sqrt(v/s.leads);
+  let g='';
+  st.forEach((x,i)=>{const y0=i*(bh+gap),w0=wOf(x[1]),w1=i<st.length-1?wOf(st[i+1][1]):w0*.82;
+    g+=`<g class="fn" style="animation-delay:${(i*.13).toFixed(2)}s" data-tip="${attr(`<b>${x[0]}</b><br>${fmt(x[1])} leads<br>${p1(pc(x[1],s.leads))} of all leads`)}"><path d="M${cx-w0/2} ${y0}H${cx+w0/2}L${cx+w1/2} ${y0+bh}H${cx-w1/2}Z" style="fill:var(--s1)"/>`;
+    g+=`<text class="lbl-in" x="${cx}" y="${y0+bh/2+4}" text-anchor="middle">${fmt(x[1])}</text></g>`;
+    g+=`<text class="lbl" x="${cx+maxW/2+14}" y="${y0+bh/2-2}" style="fill:var(--ink)">${x[0]}</text><text class="ax" x="${cx+maxW/2+14}" y="${y0+bh/2+13}">${p1(pc(x[1],s.leads))} of leads</text>`;
+    if(i<st.length-1){const drop=100-pc(st[i+1][1],x[1]);g+=`<text class="ax" x="${cx}" y="${y0+bh+gap/2+4}" text-anchor="middle" style="font-family:var(--f-mono)">▼ ${drop.toFixed(1)}% drop</text>`;}
+  });
+  $('#c-funnel').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lead funnel">${g}</svg>`;
+  let wi=0,wd=0;for(let i=0;i<st.length-1;i++){const dd=100-pc(st[i+1][1],st[i][1]);if(dd>wd){wd=dd;wi=i;}}
+  $('#c-ins1').innerHTML=`<span>Insight</span>The biggest leak is <b>${st[wi][0]} → ${st[wi+1][0]}</b>, where ${wd.toFixed(0)}% of leads drop out. That's the stage to fix first.`;
+  // sources
+  const bs=SOURCES.map(x=>{const r=s.rows.filter(q=>q.src===x.n),L=sum(r,q=>q.leads),S=sum(r,q=>q.sales);return {n:x.n,L,S,c:pc(S,L)};}).sort((a,b)=>b.c-a.c);
+  $('#c-source').innerHTML=hbars(bs.map(x=>({label:x.n,value:x.c,display:p1(x.c),tip:`<b>${x.n}</b><br>${fmt(x.L)} leads → ${fmt(x.S)} sales<br>Conversion ${p1(x.c)}`})),Math.ceil(Math.max(...bs.map(x=>x.c))/5)*5)
+;
+  const best=bs[0],worst=bs[bs.length-1];
+  $('#c-ins2').innerHTML=`<span>Insight</span><b>${best.n}</b> leads convert <b>${(best.c/worst.c).toFixed(1)}×</b> better than <b>${worst.n}</b> leads, so giving them priority lifts sales without buying more leads.`;
+  // agents
+  const ag=[...new Set(s.rows.map(r=>r.agent))].map(n=>{const r=s.rows.filter(x=>x.agent===n),a=s.am.find(x=>x.agent===n),L=sum(r,x=>x.leads),S=sum(r,x=>x.sales);return {n,team:r[0].team,L,S,c:pc(S,L),u:pc(a.talk,a.avail)};}).sort((a,b)=>b.c-a.c);
+  const cmax=Math.max(...ag.map(a=>a.c));
+  table('#c-table',[['Agent'],['Team'],['Leads','n'],['Sales','n'],['Conversion'],['Utilisation'],['Status']],
+    ag.map(a=>[a.n,teamDot(a.team),fmt(a.L),fmt(a.S),bar(a.c/cmax*100,p1(a.c)),bar(a.u,p1(a.u),'var(--s3)'),a.u>=75?pill('good','Healthy'):a.u>=60?pill('warn','Watch'):pill('bad','Low')]));
+  const busy=ag.filter(a=>a.u>=70&&a.c<conv);
+  $('#c-ins3').innerHTML=`<span>Insight</span>`+(busy.length?`<b>${busy.length} agent${busy.length>1?'s are':' is'}</b> busy on calls (70%+ utilisation) but converting below the ${p1(conv)} average. Coaching on closing would help them more than extra leads.`:`Every busy agent is converting at or above the ${p1(conv)} average.`);
+}
+$('#c-month').addEventListener('change',renderConv);$('#c-team').addEventListener('change',renderConv);renderConv();
+
+/* ---------- monitoring ---------- */
+const DAYS=Array.from({length:14},(_,i)=>new Date(2026,10,4+i));
+const dl=d=>d.getDate()+' '+d.toLocaleString('en-IN',{month:'short'});
+const MR=[];
+AGENTS.forEach(a=>{const base=rand(42,66),c=rand(.46,.64);DAYS.forEach((d,i)=>{const calls=Math.round(base*(d.getDay()===0?.35:rand(.85,1.15))*(1+i*.006));const conn=Math.round(calls*c*rand(.92,1.08));MR.push({agent:a.name,team:a.team,day:i,calls,conn,talk:conn*rand(3.4,6.2)});});a.follow=ri(3,26);});
+const VIEWERS=[{id:'all',name:'Priya Sharma',role:'Sales Head · all teams',c:'#111620'},...TEAMS.map(t=>({id:t.id,name:t.mgr,role:'Manager · '+t.name,c:t.c}))];
+let viewer='all';
+$('#m-viewers').innerHTML=VIEWERS.map(v=>`<button type="button" class="viewer" data-v="${v.id}" aria-pressed="${v.id===viewer}"><span class="avatar" style="background:${v.c}">${v.name.split(' ').map(w=>w[0]).join('')}</span><span style="min-width:0"><b>${v.name}</b><small>${v.role}</small></span></button>`).join('');
+$('#m-viewers').addEventListener('click',e=>{const b=e.target.closest('.viewer');if(!b)return;viewer=b.dataset.v;document.querySelectorAll('.viewer').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===viewer));renderMon();});
+function spark(vals,c){const W=140,H=26,mx=Math.max(...vals),mn=Math.min(...vals);const pts=vals.map((v,i)=>`${(i/(vals.length-1)*W).toFixed(1)},${(H-2-(v-mn)/(mx-mn||1)*(H-4)).toFixed(1)}`).join(' ');return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" style="fill:none;stroke:${c};stroke-width:1.6;vector-effect:non-scaling-stroke"/></svg>`;}
+function renderMon(){
+  const v=viewer,vis=a=>v==='all'||a.team===v;
+  const rows=MR.filter(r=>v==='all'||r.team===v),agents=AGENTS.filter(vis);
+  const VV=VIEWERS.find(x=>x.id===v);
+  $('#m-rule').innerHTML=v==='all'?`<span>Signed in as <b>${VV.name}</b></span><code>no filter · role = sales_head</code><span>Visible: <b>${agents.length} of ${AGENTS.length}</b> agents</span>`
+    :`<span>Signed in as <b>${VV.name}</b></span><code>WHERE team = '${TEAM[v].name.replace('Team ','')}'</code><span>applied from the email → team map · Visible: <b>${agents.length} of ${AGENTS.length}</b> agents</span>`;
+  const calls=sum(rows,r=>r.calls),conn=sum(rows,r=>r.conn),talk=sum(rows,r=>r.talk);
+  kpis('#m-kpis',[['Calls made',fmt(calls),'last 14 days'],['Connect rate',p1(pc(conn,calls)),fmt(conn)+' connected'],['Avg talk time',(talk/conn).toFixed(1)+' min','per connected call'],['Follow-ups pending',fmt(sum(agents,a=>a.follow)),'for visible agents']]);
+  const teams=v==='all'?TEAMS:[TEAM[v]];
+  const series=teams.map(t=>({name:t.name,color:t.c,values:DAYS.map((_,d)=>sum(rows.filter(r=>r.team===t.id&&r.day===d),r=>r.calls))}));
+  $('#m-leg').innerHTML=series.length>1?legend(series.map(s=>({n:s.name,c:s.color}))):'';
+  lineChart('#m-line',DAYS.map(dl),series);
+  const tot=series.map(s=>({n:s.name,v:s.values.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.v-a.v);
+  $('#m-ins').innerHTML=`<span>Insight</span>`+(v==='all'?`<b>${tot[0].n}</b> made the most calls in the last 14 days. The dips on 8 and 15 Nov are Sundays, not a problem.`:`This manager sees only <b>${TEAM[v].name}</b>: ${agents.length} agents and ${fmt(calls)} calls. The other ${AGENTS.length-agents.length} agents are locked below, with no extra report needed.`);
+  $('#m-tiles').innerHTML=AGENTS.map(a=>{const r=MR.filter(x=>x.agent===a.name),vals=DAYS.map((_,d)=>r.find(x=>x.day===d).calls),locked=!vis(a);
+    return `<div class="tile${locked?' locked':''}" ${locked?'aria-label="Restricted for this viewer"':''}><div class="tn">${a.name}</div><div class="tt"><i style="background:${TEAM[a.team].c}"></i>${TEAM[a.team].name}</div><div class="tv">${fmt(sum(r,x=>x.calls))} <span class="k-s">calls</span></div>${spark(vals,TEAM[a.team].c)}<div class="lock">Restricted</div></div>`;}).join('');
+}
+function lineChart(sel,labels,series){
+  const W=680,H=240,pl=46,pr=series.length>1?60:18,pt=14,pb=28,n=labels.length;
+  const all=series.flatMap(s=>s.values),step=niceStep(Math.max(...all)/4),max=Math.ceil(Math.max(...all)/step)*step;
+  const x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(H-pt-pb)*(1-v/max);
+  let g='';
+  for(let v=0;v<=max+1e-9;v+=step)g+=`<line class="${v?'grid':'base'}" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  labels.forEach((l,i)=>{if(i%2===0)g+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${l}</text>`;});
+  series.forEach(s=>{const d=s.values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+    if(series.length===1)g+=`<path d="${d} L${x(n-1)} ${y(0)} L${x(0)} ${y(0)} Z" style="fill:${s.color};opacity:.14"/>`;
+    g+=`<path class="draw" pathLength="1" d="${d}" style="fill:none;stroke:${s.color};stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/><circle cx="${x(n-1)}" cy="${y(s.values[n-1])}" r="4" style="fill:${s.color};stroke:var(--surface);stroke-width:2"/>`;});
+  if(series.length>1){const lab=series.map(s=>({t:s.name.replace('Team ',''),y:y(s.values[n-1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<13)lab[i].y=lab[i-1].y+13;lab.forEach(l=>g+=`<text class="lbl" x="${x(n-1)+9}" y="${l.y+4}">${l.t}</text>`);}
+  g+=`<line class="xh" x1="0" x2="0" y1="${pt}" y2="${H-pb}" visibility="hidden"/>`+series.map(s=>`<circle class="hm" r="4" style="fill:${s.color};stroke:var(--surface);stroke-width:2" visibility="hidden"/>`).join('')+`<rect class="lc-overlay" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" style="fill:transparent"/>`;
+  const el=$(sel);el.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calls per day">${g}</svg>`;
+  const svg=el.querySelector('svg'),ov=svg.querySelector('.lc-overlay'),xh=svg.querySelector('.xh'),hm=svg.querySelectorAll('.hm');
+  const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(n-1,Math.round((sx-pl)/((W-pl-pr)/(n-1)))));
+    xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('visibility','visible');hm.forEach((c,k)=>{c.setAttribute('cx',x(i));c.setAttribute('cy',y(series[k].values[i]));c.setAttribute('visibility','visible');});
+    showTip(`<b>${labels[i]}</b>${DAYS[i].getDay()===0?' · Sunday':''}<br>`+series.map(s=>({s,v:s.values[i]})).sort((a,b)=>b.v-a.v).map(o=>`<span class="sw" style="background:${o.s.color}"></span>${o.s.name}: <b>${fmt(o.v)}</b>`).join('<br>'),e.clientX,e.clientY);};
+  ov.addEventListener('pointermove',mv);ov.addEventListener('pointerdown',mv);
+  ov.addEventListener('pointerleave',()=>{xh.setAttribute('visibility','hidden');hm.forEach(c=>c.setAttribute('visibility','hidden'));hideTip();});
+}
+renderMon();
+
+/* ---------- incentive ---------- */
+const SLABS=[{n:1,target:50000,cash:0,reward:'Gym kit'},{n:2,target:60000,cash:1000,reward:'₹1,000 + gym kit'},{n:3,target:80000,cash:2000,reward:'₹2,000 + gym kit'},{n:4,target:100000,cash:3000,reward:'₹3,000 + smartwatch'},{n:5,target:170000,cash:5000,reward:'₹5,000 + smartwatch'},{n:6,target:200000,cash:6000,reward:'₹6,000 + gym kit + smartwatch'}];
+const kit=s=>s&&[1,2,3,6].includes(s.n),watch=s=>s&&s.n>=4;
+const slabFor=v=>{let h=null;for(const s of SLABS)if(v>=s.target)h=s;return h;},nextSlab=v=>SLABS.find(s=>v<s.target);
+const shaped=[212400,176800,163900,104300,96200,93100,84700,74400,71600,57900,56200,52800,47300,44100,39800,33600,27900,21500];
+const order=AGENTS.slice().sort(()=>R()-.5);
+const DRIVE=order.map((a,i)=>({name:a.name,team:a.team,sales:Math.round(shaped[i]*rand(.985,1.015)/10)*10}));
+options('#i-team',teamOpts);
+table('#i-slabs',[['Slab'],['Target','n'],['Reward']],SLABS.map(s=>[`<span class="chip-s">S${s.n}</span>`,inr(s.target),s.reward]));
+function renderInc(){
+  const t=$('#i-team').value;
+  const rows=DRIVE.filter(r=>t==='all'||r.team===t).map(r=>({...r,slab:slabFor(r.sales),next:nextSlab(r.sales)})).sort((a,b)=>b.sales-a.sales);
+  rows.forEach(r=>{r.gap=r.next?r.next.target-r.sales:0;r.close=!!r.next&&r.gap<=10000;});
+  const ach=rows.filter(r=>r.slab);
+  kpis('#i-kpis',[['Drive sales',inr(sum(rows,r=>r.sales)),rows.length+' agents selling'],['Slab achievers',fmt(ach.length),'at ₹50,000 or more'],['Close to next slab',fmt(rows.filter(r=>r.close).length),'within ₹10,000'],['Cash payout',inr(sum(ach,r=>r.slab.cash)),'owed so far'],['Gym kits · watches',`${ach.filter(r=>kit(r.slab)).length} · ${ach.filter(r=>watch(r.slab)).length}`,'to hand out']]);
+  const dist=[{label:'No slab yet',k:null},...SLABS.map(s=>({label:`S${s.n} · ₹${s.target/1000}k`,k:s.n}))].map(d=>{
+    const c=rows.filter(r=>d.k===null?!r.slab:r.slab&&r.slab.n===d.k).length;
+    return {label:d.label,value:c,display:c+(c===1?' agent':' agents'),color:d.k===null?'var(--ref)':'var(--s1)',
+      tip:`<b>${d.k?'Slab S'+d.k:'Below ₹50,000'}</b><br>${c} agent${c===1?'':'s'}${d.k?'<br>Reward: '+SLABS[d.k-1].reward:''}`};});
+  $('#i-dist').innerHTML=hbars(dist);
+  const close=rows.filter(r=>r.close);
+  $('#i-ins').innerHTML=`<span>Insight</span>`+(close.length?`<b>${close.length} agent${close.length>1?'s are':' is'}</b> within ₹10,000 of the next slab${close.length<=3?' ('+close.map(r=>r.name.split(' ')[0]).join(', ')+')':''}. A push from their manager this week could move them up.`:'No one is within ₹10,000 of the next slab right now.');
+  table('#i-top',[['#','n'],['Agent'],['Team'],['Drive sales','n'],['Slab'],['Progress to next slab'],['Flag']],
+    rows.map((r,i)=>[i+1,r.name,teamDot(r.team),inr(r.sales),r.slab?`<span class="chip-s">S${r.slab.n}</span>`:'<span class="chip-s none">none</span>',
+      r.next?bar(pc(r.sales,r.next.target),`${inr(r.gap)} to S${r.next.n}`):bar(100,'Top slab reached'),
+      !r.next?pill('good','Top slab'):r.close?pill('warn','Close'):pill('neutral','On the way')]));
+}
+$('#i-team').addEventListener('change',renderInc);renderInc();
+
+/* ---------- AOP ---------- */
+const FY=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const SEASON=[.075,.078,.08,.082,.085,.083,.088,.09,.086,.083,.082,.088],sT=SEASON.reduce((a,b)=>a+b,0);
+const CATS=[{id:'wm',n:'Weight management',annual:46,perf:[.97,1.07]},{id:'dm',n:'Disease management',annual:30,perf:[.9,1.02]},{id:'com',n:'Commerce',annual:12,perf:[1,1.15]},{id:'ren',n:'Renewals',annual:16,perf:[.84,.96]}];
+const UPTO=7;
+CATS.forEach(c=>{c.target=SEASON.map(w=>c.annual*w/sT);c.actual=c.target.map((t,i)=>i<UPTO?t*rand(c.perf[0],c.perf[1]):null);c.ytdT=c.target.slice(0,UPTO).reduce((a,b)=>a+b,0);c.ytdA=c.actual.slice(0,UPTO).reduce((a,b)=>a+b,0);c.ach=pc(c.ytdA,c.ytdT);});
+let cat='all',mode='monthly';
+const status=a=>a>=100?pill('good','On track'):a>=93?pill('warn','Watch'):pill('bad','Behind');
+function ringSVG(p){const r=46,C=2*Math.PI*r,f=Math.min(p,100)/100;return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" style="fill:none;stroke:var(--surface-2);stroke-width:12"/><circle cx="60" cy="60" r="${r}" transform="rotate(-90 60 60)" style="fill:none;stroke:var(--s1);stroke-width:12;stroke-linecap:round;stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)};--c:${C.toFixed(1)}" class="ring-arc"/><text class="big" x="60" y="66" text-anchor="middle">${Math.round(p)}%</text></svg>`;}
+function renderRings(){$('#a-rings').innerHTML=CATS.map(c=>`<button type="button" class="ring" data-c="${c.id}" aria-pressed="${cat===c.id}" data-tip="${attr(`<b>${c.n}</b><br>YTD ${cr(c.ytdA)} of ${cr(c.ytdT)}<br>Annual target ${cr(c.annual)}<br>Click to ${cat===c.id?'show all':'filter'}`)}">${ringSVG(c.ach)}<div class="rn">${c.n}</div><div class="rs">${status(c.ach)}</div></button>`).join('');}
+$('#a-rings').addEventListener('click',e=>{const b=e.target.closest('.ring');if(!b)return;cat=cat===b.dataset.c?'all':b.dataset.c;renderAop();});
+$('#a-monthly').addEventListener('click',()=>{mode='monthly';renderAop();});$('#a-cumul').addEventListener('click',()=>{mode='cumul';renderAop();});
+function renderAop(){
+  $('#a-monthly').setAttribute('aria-pressed',mode==='monthly');$('#a-cumul').setAttribute('aria-pressed',mode==='cumul');
+  const cs=CATS.filter(c=>cat==='all'||c.id===cat),name=cat==='all'?'All categories':cs[0].n;
+  const tgt=FY.map((_,i)=>sum(cs,c=>c.target[i])),act=FY.map((_,i)=>i<UPTO?sum(cs,c=>c.actual[i]):null);
+  const annual=sum(cs,c=>c.annual),ytdT=sum(cs,c=>c.ytdT),ytdA=sum(cs,c=>c.ytdA),ach=pc(ytdA,ytdT);
+  kpis('#a-kpis',[['Showing',name,cat==='all'?'click a ring to filter':'click the ring again for all'],['YTD actual',cr(ytdA),`<span class="${ytdA>=ytdT?'up':'down'}">${ytdA>=ytdT?'▲':'▼'} ${cr(Math.abs(ytdA-ytdT))}</span> vs plan`],['Achievement',p1(ach),'Apr–Oct'],['Annual target',cr(annual),'FY 2026–27'],['Projected full year',cr(annual*ach/100),'at current run-rate']]);
+  renderRings();
+  const srt=CATS.slice().sort((p,q)=>q.ach-p.ach),lo=srt[srt.length-1];
+  $('#a-ins').innerHTML=`<span>Insight</span><b>${srt[0].n}</b> is strongest at ${p1(srt[0].ach)} of plan. <b>${lo.n}</b> is furthest behind at ${p1(lo.ach)}${lo.ach<100?`, about ${cr(lo.ytdT-lo.ytdA)} short so far, so that's where the next review should focus`:''}.`;
+  if(mode==='monthly'){$('#a-h').innerHTML='Monthly target vs actual <small>₹ Cr · actuals through Oct 2026</small>';$('#a-leg').innerHTML=legend([{n:'Target',c:'var(--ref)',cls:'sq'},{n:'Actual',c:'var(--s1)',cls:'sq'}]);bars(tgt,act);}
+  else{$('#a-h').innerHTML='Cumulative revenue vs plan <small>₹ Cr · dashed line = projection at current run-rate</small>';$('#a-leg').innerHTML=legend([{n:'Plan',c:'var(--ref)'},{n:'Actual',c:'var(--s1)'},{n:'Projection',cls:'dash'}]);cumul(tgt,act,ach);}
+}
+const rt=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return `M${x} ${y+h}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h}Z`;};
+function bars(a,b){
+  const W=680,H=250,pl=40,pr=8,pt=12,pb=28,n=12,top=Math.max(...a,...b.filter(v=>v!=null)),step=niceStep(top/4),max=Math.ceil(top/step)*step;
+  const y=v=>pt+(H-pt-pb)*(1-v/max),band=(W-pl-pr)/n,bw=Math.min(18,(band-12)/2);let g='';
+  for(let v=0;v<=max+1e-9;v+=step)g+=`<line class="${v?'grid':'base'}" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl-8}" y="${y(v)+4}" text-anchor="end">${+v.toFixed(2)}</text>`;
+  FY.forEach((l,i)=>{const cx=pl+band*i+band/2;
+    g+=`<g data-tip="${attr(`<b>${l} ${i<9?2026:2027}</b><br><span class='sw' style='background:var(--ref)'></span>Target <b>${cr(a[i])}</b><br>`+(b[i]!=null?`<span class='sw' style='background:var(--s1)'></span>Actual <b>${cr(b[i])}</b><br>${p1(pc(b[i],a[i]))} of target`:'No actuals yet'))}"><rect x="${pl+band*i}" y="${pt}" width="${band}" height="${H-pt-pb}" style="fill:transparent"/>`;
+    g+=`<path d="${rt(cx-bw-1,y(a[i]),bw,y(0)-y(a[i]),4)}" style="fill:var(--ref)"/>`+(b[i]!=null?`<path d="${rt(cx+1,y(b[i]),bw,y(0)-y(b[i]),4)}" style="fill:var(--s1)"/>`:'')+`</g><text class="ax" x="${cx}" y="${H-8}" text-anchor="middle">${l}</text>`;});
+  $('#a-chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly target versus actual">${g}</svg>`;
+}
+function cumul(a,b,ach){
+  const W=680,H=250,pl=40,pr=70,pt=12,pb=28,n=12;
+  const ca=[],cb=[];a.reduce((s,v,i)=>(ca[i]=s+v),0);b.reduce((s,v,i)=>{if(v==null)return s;cb[i]=s+v;return cb[i];},0);
+  const proj=[];proj[UPTO-1]=cb[UPTO-1];for(let i=UPTO;i<n;i++)proj[i]=proj[i-1]+a[i]*ach/100;
+  const top=Math.max(ca[n-1],proj[n-1]),step=niceStep(top/4),max=Math.ceil(top/step)*step;
+  const x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(H-pt-pb)*(1-v/max);let g='';
+  for(let v=0;v<=max+1e-9;v+=step)g+=`<line class="${v?'grid':'base'}" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl-8}" y="${y(v)+4}" text-anchor="end">${+v.toFixed(1)}</text>`;
+  FY.forEach((l,i)=>g+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${l}</text>`);
+  const path=(arr,from,to)=>{let d='';for(let i=from;i<=to;i++)d+=(i===from?'M':'L')+x(i).toFixed(1)+' '+y(arr[i]).toFixed(1);return d;};
+  g+=`<path d="${path(cb,0,UPTO-1)} L${x(UPTO-1)} ${y(0)} L${x(0)} ${y(0)}Z" style="fill:var(--s1);opacity:.12"/>`;
+  g+=`<path d="${path(ca,0,n-1)}" style="fill:none;stroke:var(--ref);stroke-width:2"/>`;
+  g+=`<path d="${path(proj,UPTO-1,n-1)}" style="fill:none;stroke:var(--s1);stroke-width:2;stroke-dasharray:5 5"/>`;
+  g+=`<path class="draw" pathLength="1" d="${path(cb,0,UPTO-1)}" style="fill:none;stroke:var(--s1);stroke-width:2.2;stroke-linejoin:round"/>`;
+  g+=`<circle cx="${x(UPTO-1)}" cy="${y(cb[UPTO-1])}" r="5" style="fill:var(--s1);stroke:var(--surface);stroke-width:2"/>`;
+  const ly=[{t:'Plan '+cr(ca[n-1]),y:y(ca[n-1])},{t:'Proj. '+cr(proj[n-1]),y:y(proj[n-1])}].sort((p,q)=>p.y-q.y);if(ly[1].y-ly[0].y<14)ly[1].y=ly[0].y+14;
+  ly.forEach(l=>g+=`<text class="lbl" x="${x(n-1)+8}" y="${l.y+4}">${l.t}</text>`);
+  for(let i=0;i<n;i++)g+=`<rect x="${x(i)-(W-pl-pr)/(n-1)/2}" y="${pt}" width="${(W-pl-pr)/(n-1)}" height="${H-pt-pb}" style="fill:transparent" data-tip="${attr(`<b>${FY[i]} ${i<9?2026:2027}</b><br>Plan to date <b>${cr(ca[i])}</b><br>`+(cb[i]!=null?`Actual to date <b>${cr(cb[i])}</b>`:`Projected <b>${cr(proj[i])}</b>`))}"/>`;
+  $('#a-chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative revenue versus plan">${g}</svg>`;
+}
+renderAop();
+
+/* ---------- motion on scroll (page is complete without it) ---------- */
+function countUp(el){
+  if(el.dataset.counted)return;el.dataset.counted='1';
+  const txt=el.textContent,m=txt.match(/\d[\d,]*(\.\d+)?/);if(!m)return;
+  const raw=m[0],val=parseFloat(raw.replace(/,/g,''));if(!val)return;
+  const dec=m[1]?m[1].length-1:0,comma=raw.includes(','),pre=txt.slice(0,m.index),post=txt.slice(m.index+raw.length);
+  const f=n=>comma?n.toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec}):n.toFixed(dec);
+  const t0=performance.now(),dur=1200;
+  const tick=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+f(val*e)+post;if(p<1)requestAnimationFrame(tick);else el.textContent=txt;};
+  requestAnimationFrame(tick);
+}
+if(!reduce && 'IntersectionObserver' in window){
+  document.querySelectorAll('.ch-head,.saved-head,.saved-total,.ba,.stack>div,.career-card,.about-grid>div:first-child,.outro-card').forEach(el=>el.classList.add('reveal'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+    el.querySelectorAll('.k-v,.impacts b,.saved-num').forEach(countUp);if(el.matches('.saved-num'))countUp(el);io.unobserve(el);}),{threshold:.18});
+  document.querySelectorAll('.reveal,.panel,.kpis,.impacts,.saved-total').forEach(el=>io.observe(el));
+}
+})();
+</script>
+
+</body>
+</html>

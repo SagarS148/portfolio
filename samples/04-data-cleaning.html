@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:1000px;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;background:#f3f5f8;color:#1d2733;padding:34px 40px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.4px}
+.sub{color:#5b6b7d;font-size:16px;margin-top:4px}
+.wrap{display:grid;grid-template-columns:1fr 70px 1fr;gap:0;margin-top:24px;align-items:start}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,40,70,.08);overflow:hidden}
+.hd{padding:12px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.bad .hd{background:#fdecea;color:#a3261b}.good .hd{background:#e6f4ea;color:#1b6b3a}
+.hd span{font-weight:600;font-size:13px;opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{background:#f6f8fa;text-align:left;padding:11px 10px;font-weight:600;color:#4a5868;border-bottom:1px solid #e3e8ee}
+td{padding:13px 10px;border-bottom:1px solid #eef1f4;white-space:nowrap}
+.x{background:#fff1f0;color:#b3261e}.d{background:#fff7e0;text-decoration:line-through;color:#9a7a20}
+.ok{color:#1b6b3a}
+.arrow{display:flex;align-items:center;justify-content:center;height:560px;font-size:44px;color:#257de0}
+.stats{display:flex;gap:16px;margin-top:22px}
+.st{flex:1;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,40,70,.08)}
+.st b{display:block;font-size:30px;font-weight:800;color:#13304f}
+.st small{color:#5b6b7d;font-size:14px}
+.steps{margin-top:18px;background:#13304f;color:#dbe6f3;border-radius:12px;padding:14px 20px;font-size:15px;display:flex;gap:26px;flex-wrap:wrap}
+.steps i{font-style:normal;color:#6aabf1;font-weight:700;margin-right:6px}
+.foot{position:absolute;right:40px;bottom:14px;font-size:12px;color:#8a98a8}
+</style></head><body>
+<h1>Customer List Clean-up: 18,420 rows → 16,977 clean, deduplicated rows</h1>
+<div class="sub">Excel export from 3 branches merged, standardised and deduplicated. Reusable Power Query / Apps Script step included.</div>
+<div class="wrap">
+<div class="card bad"><div class="hd">Before (raw export)<span>mixed formats · duplicates · blanks</span></div>
+<table><tr><th>Name</th><th>Phone</th><th>City</th><th>Joined</th><th>Plan</th></tr>
+<tr><td class="x">  rohit KUMAR </td><td class="x">+91-98100 23456</td><td class="x">new delhi</td><td class="x">03/07/24</td><td>Gold</td></tr>
+<tr><td class="x">Rohit Kumar</td><td class="x">9810023456</td><td class="x">Delhi</td><td class="x">2024-07-03</td><td class="x">gold </td></tr>
+<tr><td>Ananya Iyer</td><td class="x">080 4123 9981</td><td class="x">Bengaluru </td><td class="x">7 Mar 2024</td><td class="x">SILVER</td></tr>
+<tr><td class="x">ananya iyer</td><td class="x">(080)41239981</td><td class="x">Bangalore</td><td class="x">07-03-2024</td><td>Silver</td></tr>
+<tr><td>Farhan Shaikh</td><td class="x">#N/A</td><td>Mumbai</td><td class="x">45231</td><td class="x"></td></tr>
+<tr><td class="x">PRIYA  NAIR</td><td>9895012345</td><td class="x">kochi</td><td class="x">12/1/2024</td><td>Basic</td></tr>
+<tr><td>Karan Mehta</td><td class="x">98201-55678</td><td class="x">Mumbai.</td><td class="x">Jan-15-24</td><td class="x">Gld</td></tr>
+<tr><td class="x">Neha  Gupta </td><td class="x">+919873344556</td><td class="x">gurgaon</td><td class="x">2024/02/09</td><td>Basic</td></tr>
+<tr><td class="x"></td><td class="x">9999999999</td><td class="x">-</td><td class="x"></td><td class="x">test</td></tr>
+<tr><td>Sandeep Rao</td><td class="x">040-2765 1122</td><td class="x">Hyd</td><td class="x">5th Aug 2024</td><td class="x">premium</td></tr>
+</table></div>
+<div class="arrow">➜</div>
+<div class="card good"><div class="hd">After (clean, one row per customer)<span>validated · standardised · merged</span></div>
+<table><tr><th>Name</th><th>Phone (10-digit)</th><th>City</th><th>Joined</th><th>Plan</th><th>Flag</th></tr>
+<tr><td>Rohit Kumar</td><td>9810023456</td><td>Delhi</td><td>03-Jul-2024</td><td>Gold</td><td class="ok">merged 2</td></tr>
+<tr><td>Ananya Iyer</td><td>8041239981</td><td>Bengaluru</td><td>07-Mar-2024</td><td>Silver</td><td class="ok">merged 2</td></tr>
+<tr><td>Farhan Shaikh</td><td>—</td><td>Mumbai</td><td>01-Nov-2023</td><td>Unknown</td><td class="x">missing phone</td></tr>
+<tr><td>Priya Nair</td><td>9895012345</td><td>Kochi</td><td>12-Jan-2024</td><td>Basic</td><td class="ok">✓</td></tr>
+<tr><td>Karan Mehta</td><td>9820155678</td><td>Mumbai</td><td>15-Jan-2024</td><td>Gold</td><td class="ok">typo fixed</td></tr>
+<tr><td>Neha Gupta</td><td>9873344556</td><td>Gurugram</td><td>09-Feb-2024</td><td>Basic</td><td class="ok">✓</td></tr>
+<tr><td>Sandeep Rao</td><td>4027651122</td><td>Hyderabad</td><td>05-Aug-2024</td><td>Premium</td><td class="ok">✓</td></tr>
+<tr><td class="d">(blank / test row)</td><td class="d">9999999999</td><td class="d">-</td><td class="d"></td><td class="d">test</td><td class="x">removed</td></tr>
+</table></div>
+</div>
+<div class="stats">
+<div class="st"><b>1,284</b><small>duplicates merged (name + phone match)</small></div>
+<div class="st"><b>9,640</b><small>dates converted to one format</small></div>
+<div class="st"><b>4,117</b><small>phone numbers fixed to 10 digits</small></div>
+<div class="st"><b>159</b><small>junk / test rows removed</small></div>
+<div class="st"><b>212</b><small>rows flagged for review, not deleted</small></div>
+</div>
+<div class="steps"><span><i>1</i>Trim & proper-case names</span><span><i>2</i>Phone → 10 digits, invalid flagged</span><span><i>3</i>All dates → DD-MMM-YYYY</span><span><i>4</i>City & plan names standardised</span><span><i>5</i>Fuzzy dedupe + merge</span><span><i>6</i>Re-runnable cleaning step</span></div>
+<div class="foot">Sample project with fictional data · built by Sagar S.</div>
+</body></html>
